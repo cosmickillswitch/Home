@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Psi Phi">
+<meta name="theme-color" content="#131318">
+<title>Psi Phi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#131318;--panel:#1c1c23;--panel2:#24242d;--ink:#ededf3;--muted:#9b9bab;--rule:#2e2e39;--accent:#e0a458}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "IBM Plex Sans",-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.logo{width:44px;height:44px;flex:none}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+.grow{flex:1}
+#q{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;color:inherit;font:inherit;width:min(320px,100%)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 12px;font-weight:600;display:flex;align-items:center;gap:10px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.app{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--rule);transition:transform .12s,border-color .12s}
+.app:hover{border-color:#4a4a58;transform:translateY(-1px)}
+.app .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#111;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.app b{display:block;font-size:16px;margin:2px 0 3px}
+.app span{color:var(--muted);font-size:13px;line-height:1.35}
+.app .new{position:absolute;right:10px;top:10px;font-size:12px;padding:4px 9px;border-radius:99px;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);cursor:pointer;font:inherit;font-size:12px}
+.app .new:hover{border-color:var(--accent);color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:99px;padding:4px 11px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.chip.on{color:var(--ink);border-color:var(--accent)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.file{display:block;cursor:pointer}
+.file .th{aspect-ratio:4/3;border-radius:12px;background:var(--panel2);border:1px solid var(--rule);overflow:hidden;display:grid;place-items:center;position:relative}
+.file .th img{width:100%;height:100%;object-fit:cover;display:block}
+.file .th .big{font-size:38px;opacity:.85}
+.file .tag{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;color:#111}
+.file .nm{margin-top:7px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .dt{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 0}
+.tip{margin-top:34px;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);color:var(--muted);font-size:13.5px;line-height:1.6}
+.tip b{color:var(--ink)}
+@media (max-width:600px){.apps{grid-template-columns:1fr 1fr}.app{flex-direction:column;gap:10px;padding:14px}.app span{display:none}.files{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" fill="#000"/><path d="M40 150 C 70 150 75 55 100 55 C 125 55 130 150 160 150" fill="none" stroke="#58C4DD" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="55" r="15" fill="#F0AC5F"/><circle cx="62" cy="122" r="9" fill="#FC6255"/><circle cx="138" cy="122" r="9" fill="#83C167"/></svg>
+    <h1>Psi Phi<small>Studio, notes and tools for science</small></h1>
+    <span class="grow"></span>
+    <input id="q" type="search" placeholder="Search your files" aria-label="Search your files">
+  </header>
+  <h2>Apps</h2>
+  <div class="apps" id="apps"></div>
+  <h2>Recent files <span class="chips" id="chips"></span></h2>
+  <div class="files" id="files"><div class="empty">Loading…</div></div>
+  <div class="tip"><b>Moving things between apps.</b> Every app has <b>⇪ Send to</b> in its top bar: a protein or molecule from Studio becomes sculptable clay in ClayForm, a ClayForm puppet or a Studio figure lands on your note, a note page becomes a Tabula canvas, a Calsheet table drops into Logos or Notes, and finished videos go to Final Stage. In Notes, ◫ shows any app beside your writing.</div>
+</div>
+<script src="hub.js"></script>
+<script>
+(() => {
+  const APPS = PsiHub.APPS, $ = s => document.querySelector(s);
+  const NEW = { studio: null, notes: 'notes.html?new=notebook', clayform: 'clayform.html?new=head', tabula: 'tabula.html?new=new', '8bit': '8bit.html?new=32', logos: 'logos.html?new=doc', calsheet: 'calsheet.html?new=sheet', final: null };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('#apps').innerHTML = APPS.map(a => `<a class="app" href="${a.file}"><span class="ic" style="background:${a.colour}">${a.icon}</span><div><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></div>${NEW[a.id] ? `<button class="new" data-new="${NEW[a.id]}" type="button">＋ New</button>` : ''}</a>`).join('');
+  $('#apps').addEventListener('click', e => { const b = e.target.closest('.new'); if (b) { e.preventDefault(); location.href = b.dataset.new; } });
+  // read another app's database without ever creating it (an empty one would confuse that app)
+  function readStore(name, store) {
+    return new Promise(res => {
+      let r; try { r = indexedDB.open(name); } catch (e) { return res([]); }
+      r.onupgradeneeded = () => { try { r.transaction.abort(); } catch (e) { } };
+      r.onerror = () => res([]);
+      r.onsuccess = () => { const d = r.result; if (!d.objectStoreNames.contains(store)) { d.close(); return res([]); } const out = []; const q = d.transaction(store).objectStore(store).openCursor(); q.onsuccess = () => { const c = q.result; if (!c) { d.close(); return res(out); } out.push(c.value); c.continue(); }; q.onerror = () => { d.close(); res(out); }; };
+    });
+  }
+  const LS = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  let ALL = [], filter = 'all';
+  async function load() {
+    const out = [];
+    for (const p of LS('bstudio.index', [])) out.push({ app: 'studio', name: p.name, at: p.updated || 0, open: () => { localStorage.setItem('bstudio.current', JSON.stringify(p.id)); location.href = 'index.html'; } });
+    for (const p of LS('clayframe.projects', [])) out.push({ app: 'clayform', name: p.name, at: p.at || 0, href: 'clayform.html?proj=' + encodeURIComponent(p.id) });
+    const [notes, logos, cal, art, px, fin] = await Promise.all([readStore('psiphi-notes', 'items'), readStore('psiphi-logos', 'docs'), readStore('psiphi-calsheet', 'books'), readStore('biostage-artwork', 'projects'), readStore('biostage-pixelart', 'projects'), readStore('psiphi-final', 'projects')]);
+    for (const d of notes) if (d.kind !== 'folder' && !d.trashed) out.push({ app: 'notes', name: d.name, at: d.updated || 0, thumb: d.thumb, sub: d.kind === 'board' ? 'Whiteboard' : d.pdf ? 'PDF' : 'Notebook', href: 'notes.html?open=' + encodeURIComponent(d.id) });
+    for (const d of logos) out.push({ app: 'logos', name: d.name, at: d.updated || 0, text: d.text, href: 'logos.html?proj=' + encodeURIComponent(d.id) });
+    for (const d of cal) out.push({ app: 'calsheet', name: d.name, at: d.updated || 0, href: 'calsheet.html?proj=' + encodeURIComponent(d.id) });
+    for (const d of art) out.push({ app: 'tabula', name: d.name, at: d.updated || 0, thumb: d.thumb, href: 'tabula.html?proj=' + encodeURIComponent(d.id) });
+    for (const d of px) out.push({ app: '8bit', name: d.name, at: d.updated || 0, thumb: d.thumb, pixel: true, href: '8bit.html?proj=' + encodeURIComponent(d.id) });
+    for (const d of fin) out.push({ app: 'final', name: d.name, at: d.updated || 0, href: 'finalstage.html' });
+    ALL = out.sort((a, b) => b.at - a.at);
+    const used = APPS.filter(a => ALL.some(f => f.app === a.id));
+    $('#chips').innerHTML = ['<button class="chip on" data-f="all" type="button">All</button>'].concat(used.map(a => `<button class="chip" data-f="${a.id}" type="button">${a.icon} ${esc(a.short)}</button>`)).join('');
+    render();
+  }
+  function when(t) { if (!t) return ''; const d = new Date(t), n = new Date(); if (d.toDateString() === n.toDateString()) return 'Today ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: d.getFullYear() === n.getFullYear() ? undefined : 'numeric' }); }
+  function render() {
+    const q = $('#q').value.trim().toLowerCase();
+    const list = ALL.filter(f => (filter === 'all' || f.app === filter) && (!q || String(f.name).toLowerCase().includes(q) || String(f.text || '').toLowerCase().includes(q))).slice(0, q ? 200 : 48);
+    const box = $('#files');
+    if (!list.length) { box.innerHTML = `<div class="empty">${ALL.length ? 'Nothing matches.' : 'Nothing here yet: open an app above to make something.'}</div>`; return; }
+    box.innerHTML = list.map((f, i) => { const a = PsiHub.byId(f.app); return `<div class="file" data-i="${i}" role="link" tabindex="0"><div class="th">${f.thumb ? `<img src="${esc(f.thumb)}" alt=""${f.pixel ? ' style="image-rendering:pixelated;object-fit:contain"' : ''}>` : `<span class="big">${a.icon}</span>`}<span class="tag" style="background:${a.colour}">${esc(f.sub || a.short)}</span></div><div class="nm">${esc(f.name || 'Untitled')}</div><div class="dt">${when(f.at)}</div></div>`; }).join('');
+    box.onclick = e => { const el = e.target.closest('.file'); if (!el) return; const f = list[+el.dataset.i]; if (f.open) f.open(); else location.href = f.href; };
+    box.onkeydown = e => { if (e.key === 'Enter') box.onclick(e); };
+  }
+  $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; filter = c.dataset.f; document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); render(); });
+  $('#q').addEventListener('input', render);
+  load();
+  addEventListener('pageshow', e => { if (e.persisted) load(); });
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
